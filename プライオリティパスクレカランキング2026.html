@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライオリティパス付帯クレカ ランキング2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #f2f6ff;
+    --card:     #ffffff;
+    --border:   #dde6f5;
+    --text:     #1a1f3a;
+    --muted:    #5c678a;
+    --gold:     #f59e0b;
+    --gold-lt:  #fffbeb;
+    --blue:     #2563eb;
+    --blue-lt:  #eff6ff;
+    --red:      #e8002d;
+    --red-lt:   #fff1f3;
+    --green:    #16a34a;
+    --grn-lt:   #f0fdf4;
+    --purple:   #7c3aed;
+    --pur-lt:   #f5f3ff;
+    --orange:   #ea580c;
+    --org-lt:   #fff7ed;
+    --teal:     #0891b2;
+    --tel-lt:   #ecfeff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  /* ══ HERO ══ */
+  .hero {
+    background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 50%, #0891b2 100%);
+    padding: 56px 20px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.4);
+    color: #fff; font-size: 11px; font-weight: 700;
+    padding: 4px 16px; border-radius: 30px;
+    letter-spacing: 2px; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 900; color: #fff;
+    line-height: 1.1; margin-bottom: 10px;
+    text-shadow: 0 2px 16px rgba(0,0,0,.2);
+  }
+  .hero h1 span { color: #fde68a; }
+  .hero p { font-size: 14px; color: rgba(255,255,255,.85); max-width: 500px; margin: 0 auto 24px; }
+  .hero-stats { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .hero-stat {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 12px; padding: 10px 20px;
+    font-size: 12px; color: rgba(255,255,255,.9); font-weight: 700;
+  }
+  .hero-stat strong { color: #fde68a; font-size: 20px; display: block; font-family: 'Barlow Condensed', sans-serif; }
+  .hero-author {
+    margin-top: 22px; font-size: 13px; font-weight: 700;
+    color: rgba(255,255,255,.9); letter-spacing: .5px;
+  }
+
+  /* ══ WRAPPER ══ */
+  .wrapper { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* ══ NOTICE ══ */
+  .top-notice {
+    background: #fffbeb; border: 1.5px solid #fcd34d;
+    border-left: 5px solid var(--gold);
+    border-radius: 12px; padding: 14px 18px;
+    font-size: 13px; color: #78350f;
+    margin-bottom: 32px; line-height: 1.8;
+  }
+
+  /* ══ SECTION TITLE ══ */
+  .sec-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--text); margin: 40px 0 16px;
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid var(--border);
+  }
+
+  /* ══ RANK CARD ══ */
+  .rank-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,.05);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .rank-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,.1);
+  }
+
+  /* HEAD */
+  .rank-head {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .rank-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px; font-weight: 900;
+    min-width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    line-height: 1;
+  }
+  .rank-title-wrap { flex: 1; }
+  .rank-name { font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.3; }
+  .rank-sub  { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .rank-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 5px 12px; border-radius: 20px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* SPECS GRID */
+  .rank-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .spec-item {
+    background: var(--card);
+    padding: 14px 16px;
+  }
+  .spec-label {
+    font-size: 10px; font-weight: 700;
+    color: var(--muted); letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+  .spec-val {
+    font-size: 14px; font-weight: 700;
+    color: var(--text); line-height: 1.4;
+  }
+  .spec-val.ok   { color: var(--green); }
+  .spec-val.ng   { color: #94a3b8; }
+  .spec-val.warn { color: var(--orange); }
+  .spec-val.best { color: var(--blue); }
+
+  /* BODY */
+  .rank-body { padding: 18px 24px; }
+  .rank-point {
+    font-size: 13.5px; color: var(--muted);
+    line-height: 1.85; margin-bottom: 12px;
+  }
+  .rank-point strong { color: var(--text); }
+
+  /* TAGS */
+  .rank-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: .3px;
+  }
+
+  /* CAMPAIGN */
+  .campaign-box {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px; color: #78350f;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .campaign-box .cp-icon { font-size: 18px; flex-shrink: 0; }
+  .campaign-box strong { font-weight: 700; display: block; margin-bottom: 2px; color: #92400e; }
+
+  /* ══ COMPARISON TABLE ══ */
+  .comp-table {
+    width: 100%; border-collapse: separate;
+    border-spacing: 0;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,.05);
+    margin-top: 16px;
+  }
+  .comp-table th {
+    background: #1e3a8a;
+    color: #fff; font-size: 11px; font-weight: 700;
+    padding: 12px 14px; text-align: left;
+    letter-spacing: .5px;
+  }
+  .comp-table th:first-child { border-radius: 0; }
+  .comp-table td {
+    padding: 13px 14px;
+    font-size: 13px; color: var(--text);
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .comp-table tr:hover td { background: #f8faff; }
+  .comp-table .rank-col { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 900; }
+  .comp-table .name-col { font-weight: 700; }
+  .tbl-ok  { color: var(--green); font-weight: 700; }
+  .tbl-ng  { color: #94a3b8; }
+  .tbl-hot { color: var(--red); font-weight: 700; }
+
+  /* ══ SCENE CARDS ══ */
+  .scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+  .scene-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 20px 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+  }
+  .scene-icon { font-size: 28px; margin-bottom: 10px; }
+  .scene-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .scene-rec { font-size: 13px; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
+  .scene-desc { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+  /* ══ ALERT BOXES ══ */
+  .alert {
+    border-radius: 12px; padding: 14px 18px;
+    font-size: 13px; margin: 16px 0;
+    display: flex; gap: 10px; align-items: flex-start;
+    line-height: 1.8;
+  }
+  .alert.info   { background: var(--blue-lt); border-left: 4px solid var(--blue); color: #1e3a8a; }
+  .alert.warn   { background: #fff7ed; border-left: 4px solid var(--orange); color: #7c2d12; }
+  .alert.danger { background: var(--red-lt); border-left: 4px solid var(--red); color: #9f1239; }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .alert strong { font-weight: 700; display: block; margin-bottom: 2px; }
+
+  /* ══ FOOTER ══ */
+  .footer {
+    background: #1e3a8a;
+    color: rgba(255,255,255,.8);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  .footer-name { font-size: 18px; font-weight: 900; color: #fde68a; margin-bottom: 8px; }
+
+  @media (max-width: 600px) {
+    .rank-head { flex-wrap: wrap; }
+    .rank-specs { grid-template-columns: repeat(2, 1fr); }
+    .scene-grid { grid-template-columns: 1fr; }
+    .comp-table { font-size: 11px; }
+    .comp-table td, .comp-table th { padding: 9px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-badge">✈️ 2026年5月最新版</div>
+  <h1>🛫 プライオリティパス付帯<br><span>クレカ 完全ランキング</span></h1>
+  <p>年会費・利用回数・レストラン・家族カード・同伴者・キャンペーンを総合評価</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>9</strong>枚比較</div>
+    <div class="hero-stat"><strong>6</strong>評価軸</div>
+    <div class="hero-stat"><strong>最新</strong>改悪情報付き</div>
+  </div>
+  <div class="hero-author">🏎️ やっぴ〜＠MNP×クレカ錬金術師</div>
+</div>
+
+<div class="wrapper">
+
+  <!-- 注意事項 -->
+  <div class="top-notice">
+    ⚠️ <strong>2025〜2026年に改悪が相次いでいます。</strong>国内空港レストラン特典の廃止・デジタル化・回数制限など変更が頻発中。申込前に必ず各カード公式サイトで最新情報を確認してください。
+  </div>
+
+  <!-- ランキング -->
+  <div class="sec-title">🏆 コスパ総合ランキング</div>
+
+  <!-- ====== 1位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🥇</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">セゾンプラチナ・ビジネス・アメリカン・エキスプレス・カード</div>
+        <div class="rank-sub">初年度無料で試せる最強コスパカード</div>
+      </div>
+      <div class="rank-badge" style="background:#fef3c7;color:#92400e;">🔥 今が狙い目</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item">
+        <div class="spec-label">💴 年会費</div>
+        <div class="spec-val">初年度<span style="color:var(--green);font-weight:900;">無料</span><br>2年目〜33,000円</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">✈️ PP利用回数</div>
+        <div class="spec-val ok">♾️ 無制限</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🍽️ レストラン特典</div>
+        <div class="spec-val ok">✅ 国内外OK<br><span style="font-size:11px;color:var(--green);">唯一継続中！</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👨‍👩‍👧 家族カードPP</div>
+        <div class="spec-val ng">✖ なし</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👤 同伴者料金</div>
+        <div class="spec-val warn">35USD/回<br>（約5,300円）</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🎯 こんな人向け</div>
+        <div class="spec-val" style="font-size:12px;">ひとり旅・出張が多い<br>レストランも使いたい</div>
+      </div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-tags">
+        <span class="tag" style="background:var(--red-lt);color:var(--red);">🏆 PP最強コスパ</span>
+        <span class="tag" style="background:var(--grn-lt);color:var(--green);">🍽️ レストラン継続</span>
+        <span class="tag" style="background:var(--blue-lt);color:var(--blue);">♾️ 無制限</span>
+        <span class="tag" style="background:var(--pur-lt);color:var(--purple);">👔 ビジネスカード</span>
+      </div>
+      <div class="rank-point">
+        <strong>なぜ1位？</strong> 他カードが軒並み廃止する中、<strong>国内外の空港レストラン特典を唯一継続</strong>しているのが最大の強み。PP無制限＋レストランの組み合わせは2026年5月現在このカードだけ。初年度年会費無料で試せるためリスクゼロ。会社員でも申込可能なビジネスカードで、コンシェルジュや会計ソフト特典も付帯。
+      </div>
+      <div class="campaign-box">
+        <div class="cp-icon">🎁</div>
+        <div>
+          <strong>🔥 2026年5月 開催中キャンペーン</strong>
+          初年度年会費33,000円無料 ＋ 入会後3ヶ月間ポイント4倍（最大12,000円相当）<br>
+          合計最大<strong>45,000円相当</strong>のお得！今が申込みのベストタイミング。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 2位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#94a3b8,#64748b)">🥈</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">JCBプラチナ</div>
+        <div class="rank-sub">同伴者料金が業界最安。友人・同僚と使うなら最強</div>
+      </div>
+      <div class="rank-badge" style="background:#eff6ff;color:#1d4ed8;">🔥 キャンペーン豪華</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item">
+        <div class="spec-label">💴 年会費</div>
+        <div class="spec-val">27,500円<br><span style="color:var(--green);font-size:12px;">条件達成で実質無料</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">✈️ PP利用回数</div>
+        <div class="spec-val ok">♾️ 無制限</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🍽️ レストラン特典</div>
+        <div class="spec-val warn">⚠️ 海外のみ<br><span style="font-size:11px;">国内は2024年廃止</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👨‍👩‍👧 家族カードPP</div>
+        <div class="spec-val ok">✅ 1枚無料</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👤 同伴者料金</div>
+        <div class="spec-val best">🏆 2,200円<br><span style="font-size:11px;color:var(--blue);">業界最安！</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🎯 こんな人向け</div>
+        <div class="spec-val" style="font-size:12px;">友人・同僚と旅行<br>国内決済が多い人</div>
+      </div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-tags">
+        <span class="tag" style="background:var(--blue-lt);color:var(--blue);">👥 同伴者最安2,200円</span>
+        <span class="tag" style="background:var(--grn-lt);color:var(--green);">👨‍👩‍👧 家族カード1枚無料</span>
+        <span class="tag" style="background:var(--pur-lt);color:var(--purple);">🇯🇵 国内ブランド</span>
+      </div>
+      <div class="rank-point">
+        <strong>なぜ2位？</strong> 同伴者料金が業界唯一の<strong>円建て2,200円</strong>（他社は約5,300円）。友人や同僚と一緒にラウンジを使う機会が多い人には圧倒的なコスパ。家族カード1枚無料付帯。国内加盟店でのポイント優遇も充実。グルメ・ベネフィット（2名予約で1名無料）も付帯。
+      </div>
+      <div class="campaign-box">
+        <div class="cp-icon">🎁</div>
+        <div>
+          <strong>🔥 2026年4月〜9月 開催中キャンペーン</strong>
+          初年度年会費27,500円キャッシュバック（50万円利用条件）＋スマホ決済20%還元（最大30,000円）＋レストランギフト34,650円相当（250万円利用条件）<br>
+          合計最大<strong>104,150円相当</strong>！
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 3位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#ea580c,#c2410c)">🥉</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">apollostation THE PLATINUM（出光カード）</div>
+        <div class="rank-sub">家族でレストランまで使えるレアカード</div>
+      </div>
+      <div class="rank-badge" style="background:var(--org-lt);color:var(--orange);">⛽ ガソリン割引</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item">
+        <div class="spec-label">💴 年会費</div>
+        <div class="spec-val">22,000円<br><span style="color:var(--green);font-size:12px;">300万円利用で翌年無料</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">✈️ PP利用回数</div>
+        <div class="spec-val warn">📅 年間30回<br><span style="font-size:11px;">本会員・家族それぞれ</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🍽️ レストラン特典</div>
+        <div class="spec-val ok">✅ 国内外OK<br><span style="font-size:11px;color:var(--green);">家族カードも対象！</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👨‍👩‍👧 家族カードPP</div>
+        <div class="spec-val ok">✅ あり<br><span style="font-size:11px;">3,300円（初年度無料）</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👤 同伴者料金</div>
+        <div class="spec-val warn">35USD/回</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🎯 こんな人向け</div>
+        <div class="spec-val" style="font-size:12px;">車移動が多い家族<br>レストランも使いたい夫婦</div>
+      </div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-tags">
+        <span class="tag" style="background:var(--grn-lt);color:var(--green);">🍽️ 家族もレストランOK</span>
+        <span class="tag" style="background:var(--org-lt);color:var(--orange);">⛽ ガソリン割引</span>
+        <span class="tag" style="background:var(--blue-lt);color:var(--blue);">🛣️ ロードサービス付</span>
+      </div>
+      <div class="rank-point">
+        <strong>なぜ3位？</strong> 家族カードでも空港レストランが使えるのはこのカードとラグジュアリーカードのみ。年30回（月2〜3回）なら十分な回数。ガソリン割引・ロードサービスが付帯し車移動が多い家族に特に刺さる。年間300万円利用達成で翌年年会費無料という特典も魅力。
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 4位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#475569,#334155)">4</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">🖤 ラグジュアリーカード チタン（Mastercard Titanium）</div>
+        <div class="rank-sub">金属製カード唯一の存在感。ステータス×実用性の両立</div>
+      </div>
+      <div class="rank-badge" style="background:#f1f5f9;color:#475569;">🔩 金属製カード</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item">
+        <div class="spec-label">💴 年会費（本会員）</div>
+        <div class="spec-val" style="color:var(--orange);">55,000円</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">💴 家族カード年会費</div>
+        <div class="spec-val">16,500円<br><span style="color:var(--green);font-size:12px;">初年度無料</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">✈️ PP利用回数</div>
+        <div class="spec-val ok">♾️ 無制限</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🍽️ レストラン特典</div>
+        <div class="spec-val ok">✅ 国内外OK</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👨‍👩‍👧 家族カードPP</div>
+        <div class="spec-val ok">✅ あり（PP付帯）</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👤 同伴者料金</div>
+        <div class="spec-val warn">35USD/回</div>
+      </div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-tags">
+        <span class="tag" style="background:#f1f5f9;color:#475569;">🔩 金属製カード</span>
+        <span class="tag" style="background:var(--grn-lt);color:var(--green);">🍽️ レストランOK</span>
+        <span class="tag" style="background:var(--blue-lt);color:var(--blue);">♾️ PP無制限</span>
+        <span class="tag" style="background:var(--pur-lt);color:var(--purple);">🎬 映画月1無料</span>
+        <span class="tag" style="background:var(--org-lt);color:var(--orange);">🏨 ホテル優待</span>
+      </div>
+      <div class="rank-point">
+        <strong>なぜ4位？</strong> PP無制限＋レストランOK＋家族カードPP付帯と<strong>スペックは最上位クラス</strong>。さらに映画月1無料・グルメ特典2名で1名無料（15,000円〜）・高級ホテル優待など特典が豊富。金属製カードの唯一無二の存在感も魅力。年会費55,000円＋家族カード16,500円の合計71,500円という<strong>コストの高さ</strong>がネックで4位。特典フル活用できる人なら逆転の実力あり。
+      </div>
+      <div class="alert info">
+        <div class="alert-icon">💡</div>
+        <div>
+          <strong>夫婦でセゾンプラチナ → ラグジュアリーチタンへの乗り換え検討中の方へ</strong>
+          現状コスト（セゾン本会員33,000円＋追加3,300円＝36,300円）から、チタン夫婦2枚（55,000円＋16,500円＝71,500円）へ。<strong>年間差額+35,200円</strong>。グルメ優待・映画・ホテル特典をフル活用すれば差額はペイ可能。使う頻度次第でどちらがお得かが変わります。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 5位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">5</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">UCプラチナカード</div>
+        <div class="rank-sub">年会費最安で無制限PP＋家族カードPP付帯</div>
+      </div>
+      <div class="rank-badge" style="background:var(--blue-lt);color:var(--blue);">💰 最安クラス</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item">
+        <div class="spec-label">💴 年会費</div>
+        <div class="spec-val best">16,500円<br><span style="font-size:12px;">PP付帯で最安</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">✈️ PP利用回数</div>
+        <div class="spec-val ok">♾️ 無制限</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🍽️ レストラン特典</div>
+        <div class="spec-val ng">✖ 国内不可<br><span style="font-size:11px;">2025年4月廃止</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👨‍👩‍👧 家族カードPP</div>
+        <div class="spec-val ok">✅ あり</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">👤 同伴者料金</div>
+        <div class="spec-val warn">35USD/回</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">🎯 こんな人向け</div>
+        <div class="spec-val" style="font-size:12px;">コスパ最優先<br>夫婦でPPを使いたい</div>
+      </div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-point">
+        <strong>なぜ5位？</strong> 無制限PP＋家族カードPP付帯で年会費16,500円は<strong>業界最安水準</strong>。レストラン特典や豪華な付帯特典は控えめだが、純粋にラウンジを使いたいだけなら最もコスパが良い選択。
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 6位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">6</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">三菱UFJカード・プラチナ・アメリカン・エキスプレス</div>
+        <div class="rank-sub">家族PP付帯＋コンシェルジュで日常使いも快適</div>
+      </div>
+      <div class="rank-badge" style="background:var(--pur-lt);color:var(--purple);">🏦 メガバンク系</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item"><div class="spec-label">💴 年会費</div><div class="spec-val">22,000円</div></div>
+      <div class="spec-item"><div class="spec-label">✈️ PP利用回数</div><div class="spec-val ok">♾️ 無制限</div></div>
+      <div class="spec-item"><div class="spec-label">🍽️ レストラン特典</div><div class="spec-val ng">✖ 不可</div></div>
+      <div class="spec-item"><div class="spec-label">👨‍👩‍👧 家族カードPP</div><div class="spec-val ok">✅ あり</div></div>
+      <div class="spec-item"><div class="spec-label">👤 同伴者料金</div><div class="spec-val warn">35USD/回</div></div>
+      <div class="spec-item"><div class="spec-label">🎯 こんな人向け</div><div class="spec-val" style="font-size:12px;">UFJ利用者<br>コンシェルジュ重視</div></div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-point">UCプラチナより年会費5,500円高いが、コンシェルジュサービスや国内優待が充実。UFJユーザーなら銀行との連携でメリットが大きい。</div>
+    </div>
+  </div>
+
+  <!-- ====== 7位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#16a34a,#15803d)">7</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">エポスプラチナカード</div>
+        <div class="rank-sub">年間利用額達成で実質20,000円。ポイント還元が優秀</div>
+      </div>
+      <div class="rank-badge" style="background:var(--grn-lt);color:var(--green);">💚 マルイ系</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item"><div class="spec-label">💴 年会費</div><div class="spec-val">30,000円<br><span style="color:var(--green);font-size:12px;">条件で20,000円</span></div></div>
+      <div class="spec-item"><div class="spec-label">✈️ PP利用回数</div><div class="spec-val ok">♾️ 無制限</div></div>
+      <div class="spec-item"><div class="spec-label">🍽️ レストラン特典</div><div class="spec-val warn">⚠️ 一部可</div></div>
+      <div class="spec-item"><div class="spec-label">👨‍👩‍👧 家族カードPP</div><div class="spec-val warn">△ファミリーゴールド</div></div>
+      <div class="spec-item"><div class="spec-label">👤 同伴者料金</div><div class="spec-val warn">35USD/回</div></div>
+      <div class="spec-item"><div class="spec-label">🎯 こんな人向け</div><div class="spec-val" style="font-size:12px;">マルイ利用者<br>ポイント重視</div></div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-point">ポイント還元とボーナスが充実。年間100万円利用で20,000円に減額できれば実質コスパ大幅アップ。マルイ・マルイ系列をよく使う人に特におすすめ。</div>
+    </div>
+  </div>
+
+  <!-- ====== 8位 ====== -->
+  <div class="rank-card">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#0f172a,#1e293b)">8</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">アメリカン・エキスプレス・プラチナ</div>
+        <div class="rank-sub">家族全員PP付帯＋同伴者1名無料。機能は最高峰</div>
+      </div>
+      <div class="rank-badge" style="background:#f8fafc;color:#1e293b;">👑 最高峰</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item"><div class="spec-label">💴 年会費</div><div class="spec-val" style="color:var(--red);">165,000円</div></div>
+      <div class="spec-item"><div class="spec-label">✈️ PP利用回数</div><div class="spec-val ok">♾️ 無制限</div></div>
+      <div class="spec-item"><div class="spec-label">🍽️ レストラン特典</div><div class="spec-val ng">✖ 不可</div></div>
+      <div class="spec-item"><div class="spec-label">👨‍👩‍👧 家族カードPP</div><div class="spec-val ok">✅ 4枚（初年度無料）</div></div>
+      <div class="spec-item"><div class="spec-label">👤 同伴者料金</div><div class="spec-val best">🏆 1名まで無料！</div></div>
+      <div class="spec-item"><div class="spec-label">🎯 こんな人向け</div><div class="spec-val" style="font-size:12px;">年収高い・家族多い<br>最高峰のステータス</div></div>
+    </div>
+    <div class="rank-body">
+      <div class="rank-point">機能はすべてのカードを上回る最高峰。しかし年会費165,000円という別次元のコスト。年間の旅行・グルメ・ホテルの総支出が多い富裕層向け。</div>
+    </div>
+  </div>
+
+  <!-- ====== 参考：楽天 ====== -->
+  <div class="rank-card" style="opacity:.85;">
+    <div class="rank-head">
+      <div class="rank-num" style="background:linear-gradient(135deg,#dc2626,#b91c1c)">📌</div>
+      <div class="rank-title-wrap">
+        <div class="rank-name">楽天プレミアムカード（参考）</div>
+        <div class="rank-sub">2025年1月に大幅改悪。PP目的なら他を推奨</div>
+      </div>
+      <div class="rank-badge" style="background:var(--red-lt);color:var(--red);">⚠️ 要注意</div>
+    </div>
+    <div class="rank-specs">
+      <div class="spec-item"><div class="spec-label">💴 年会費</div><div class="spec-val best">11,000円（最安）</div></div>
+      <div class="spec-item"><div class="spec-label">✈️ PP利用回数</div><div class="spec-val" style="color:var(--red);font-weight:700;">⚠️ 年5回のみ<br><span style="font-size:11px;">2025年1月改悪</span></div></div>
+      <div class="spec-item"><div class="spec-label">🍽️ レストラン特典</div><div class="spec-val ng">✖ 不可（改悪）</div></div>
+      <div class="spec-item"><div class="spec-label">👨‍👩‍👧 家族カードPP</div><div class="spec-val ng">✖ なし</div></div>
+      <div class="spec-item"><div class="spec-label">👤 同伴者料金</div><div class="spec-val warn">35USD/回</div></div>
+      <div class="spec-item"><div class="spec-label">🎯 こんな人向け</div><div class="spec-val" style="font-size:12px;">楽天経済圏ユーザー<br>年1〜3回のライトユーザー</div></div>
+    </div>
+    <div class="rank-body">
+      <div class="alert danger">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>2025年1月改悪！</strong> 無制限→年5回に激減。空港レストラン・リフレッシュ施設も不可。PP目的での取得は非推奨。楽天経済圏でポイントを貯めたいライトユーザーのみ検討価値あり。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 総合比較表 -->
+  <div class="sec-title">📊 総合比較表</div>
+  <div style="overflow-x:auto;">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>順位</th>
+          <th>カード名</th>
+          <th>年会費</th>
+          <th>PP回数</th>
+          <th>レストラン</th>
+          <th>家族PP</th>
+          <th>同伴者</th>
+          <th>キャンペーン</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rank-col" style="color:#f59e0b;">🥇1</td>
+          <td class="name-col">セゾンプラチナAMEX</td>
+          <td>33,000円<br><span style="color:var(--green);font-size:11px;">初年度無料</span></td>
+          <td class="tbl-ok">♾️ 無制限</td>
+          <td class="tbl-ok">✅ 国内外</td>
+          <td class="tbl-ng">✖</td>
+          <td>35USD</td>
+          <td class="tbl-hot">🔥 最大45,000円</td>
+        </tr>
+        <tr>
+          <td class="rank-col" style="color:#94a3b8;">🥈2</td>
+          <td class="name-col">JCBプラチナ</td>
+          <td>27,500円</td>
+          <td class="tbl-ok">♾️ 無制限</td>
+          <td>⚠️ 海外のみ</td>
+          <td class="tbl-ok">✅ 1枚無料</td>
+          <td class="tbl-hot">🏆 2,200円</td>
+          <td class="tbl-hot">🔥 最大104,150円</td>
+        </tr>
+        <tr>
+          <td class="rank-col" style="color:#ea580c;">🥉3</td>
+          <td class="name-col">apollostation PLAT</td>
+          <td>22,000円</td>
+          <td>📅 年30回</td>
+          <td class="tbl-ok">✅ 国内外</td>
+          <td class="tbl-ok">✅ 3,300円</td>
+          <td>35USD</td>
+          <td>要確認</td>
+        </tr>
+        <tr>
+          <td class="rank-col">4</td>
+          <td class="name-col">🖤 ラグジュアリーチタン</td>
+          <td>55,000円<br><span style="font-size:11px;">家族16,500円</span></td>
+          <td class="tbl-ok">♾️ 無制限</td>
+          <td class="tbl-ok">✅ 国内外</td>
+          <td class="tbl-ok">✅ あり</td>
+          <td>35USD</td>
+          <td>営業担当経由</td>
+        </tr>
+        <tr>
+          <td class="rank-col">5</td>
+          <td class="name-col">UCプラチナ</td>
+          <td class="tbl-hot">16,500円</td>
+          <td class="tbl-ok">♾️ 無制限</td>
+          <td class="tbl-ng">✖</td>
+          <td class="tbl-ok">✅ あり</td>
+          <td>35USD</td>
+          <td>要確認</td>
+        </tr>
+        <tr>
+          <td class="rank-col">6</td>
+          <td class="name-col">三菱UFJプラチナAMEX</td>
+          <td>22,000円</td>
+          <td class="tbl-ok">♾️ 無制限</td>
+          <td class="tbl-ng">✖</td>
+          <td class="tbl-ok">✅ あり</td>
+          <td>35USD</td>
+          <td>要確認</td>
+        </tr>
+        <tr>
+          <td class="rank-col">7</td>
+          <td class="name-col">エポスプラチナ</td>
+          <td>20,000〜30,000円</td>
+          <td class="tbl-ok">♾️ 無制限</td>
+          <td>⚠️ 一部可</td>
+          <td>△</td>
+          <td>35USD</td>
+          <td>要確認</td>
+        </tr>
+        <tr>
+          <td class="rank-col">8</td>
+          <td class="name-col">アメックスプラチナ</td>
+          <td>165,000円</td>
+          <td class="tbl-ok">♾️ 無制限</td>
+          <td class="tbl-ng">✖</td>
+          <td class="tbl-ok">✅ 4枚</td>
+          <td class="tbl-hot">🏆 1名無料</td>
+          <td>新規特典あり</td>
+        </tr>
+        <tr style="opacity:.7;">
+          <td class="rank-col">📌</td>
+          <td class="name-col">楽天プレミアム</td>
+          <td>11,000円</td>
+          <td style="color:var(--red);font-weight:700;">⚠️ 年5回</td>
+          <td class="tbl-ng">✖</td>
+          <td class="tbl-ng">✖</td>
+          <td>35USD</td>
+          <td class="tbl-ng">なし</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- シーン別おすすめ -->
+  <div class="sec-title">🎯 シーン別おすすめ</div>
+  <div class="scene-grid">
+    <div class="scene-card">
+      <div class="scene-icon">✈️</div>
+      <div class="scene-title">ひとりで頻繁に旅行・出張する</div>
+      <div class="scene-rec">→ セゾンプラチナAMEX</div>
+      <div class="scene-desc">無制限＋レストラン特典の組み合わせが最強。初年度無料でお試し可能。</div>
+    </div>
+    <div class="scene-card">
+      <div class="scene-icon">👥</div>
+      <div class="scene-title">友人・同僚と一緒にラウンジを使う</div>
+      <div class="scene-rec">→ JCBプラチナ</div>
+      <div class="scene-desc">同伴者2,200円は業界最安。友人を連れて行っても圧倒的に安い。</div>
+    </div>
+    <div class="scene-card">
+      <div class="scene-icon">👨‍👩‍👧‍👦</div>
+      <div class="scene-title">夫婦・家族でラウンジもレストランも使う</div>
+      <div class="scene-rec">→ apollostation or ラグジュアリーチタン</div>
+      <div class="scene-desc">家族カードでレストランまで使えるのはこの2択。車移動多ければapollo、ステータス重視ならラグジュアリー。</div>
+    </div>
+    <div class="scene-card">
+      <div class="scene-icon">💰</div>
+      <div class="scene-title">とにかく年会費を安く抑えたい</div>
+      <div class="scene-rec">→ UCプラチナ（16,500円）</div>
+      <div class="scene-desc">無制限PP＋家族カードPP付帯でこの年会費は業界最安水準。特典は控えめでもOKな人向け。</div>
+    </div>
+    <div class="scene-card">
+      <div class="scene-icon">🔩</div>
+      <div class="scene-title">ステータスと特典を両立したい</div>
+      <div class="scene-rec">→ ラグジュアリーカード チタン</div>
+      <div class="scene-desc">金属製カードの存在感×PP無制限×レストラン×映画×ホテル優待。特典フル活用で年会費回収可能。</div>
+    </div>
+    <div class="scene-card">
+      <div class="scene-icon">👑</div>
+      <div class="scene-title">最高峰・お金を気にしない</div>
+      <div class="scene-rec">→ アメックスプラチナ</div>
+      <div class="scene-desc">同伴者1名無料＋家族4枚PP付帯＋センチュリオンラウンジ。165,000円の価値がある人向け。</div>
+    </div>
+  </div>
+
+  <!-- 改悪アラート -->
+  <div class="sec-title">⚠️ 2025〜2026年 改悪まとめ</div>
+  <div class="alert warn">
+    <div class="alert-icon">📅</div>
+    <div>
+      <strong>2025年8月〜 国内空港レストラン・到着便の利用不可</strong>
+      日本国内の空港レストラン・リフレッシュ施設は「出発3時間前以内の搭乗券」提示が必須に。到着便の搭乗券では利用不可。
+    </div>
+  </div>
+  <div class="alert danger">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <strong>楽天プレミアムカード 2025年1月〜 大幅改悪</strong>
+      無制限→年5回に激減。レストラン・リフレッシュ施設も利用不可。PP目的での取得は非推奨。
+    </div>
+  </div>
+  <div class="alert info">
+    <div class="alert-icon">📱</div>
+    <div>
+      <strong>2025年11月〜 プライオリティパスがデジタルカードに移行</strong>
+      物理カードからスマホアプリでの提示に変更。申請後即日利用可能になり利便性はアップ。
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-name">🏎️ やっぴ〜＠MNP×クレカ錬金術師</div>
+  <p>※本ランキングは2026年5月時点の情報をもとに作成しています。<br>カードの特典・年会費・キャンペーンは予告なく変更される場合があります。<br>申込前に必ず各カード会社の公式サイトで最新情報をご確認ください。</p>
+</div>
+
+</body>
+</html>
